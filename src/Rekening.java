@@ -1,15 +1,54 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+public abstract class Rekening {
+    private String nomor;
+    private String pemilik;
+    protected int saldo;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+    public Rekening(String nomor, String pemilik, int saldo) {
+        this.nomor = nomor;
+        this.pemilik = pemilik;
+        this.saldo = saldo;
+    }
+
+    public String getNomor() {
+        return nomor;
+    }
+
+    public String getPemilik() {
+        return pemilik;
+    }
+
+    public int getSaldo() {
+        return saldo;
+    }
+
+    public boolean setor(int jumlah) {
+        if (jumlah <= 0) {
+            return false;
         }
+        saldo += jumlah;
+        return true;
+    }
+
+    // [HAPUS] method tarik() dihapus dari Rekening karena tidak semua rekening
+    // bisa ditarik (Deposito tidak bisa). Logikanya pindah ke Tabungan.
+    // Kode lamanya:
+    // public boolean tarik(int jumlah) {
+    //     if (jumlah <= 0 || jumlah > saldo) { return false; }
+    //     saldo -= jumlah;
+    //     return true;
+    // }
+
+    public int potongBiayaAdmin() {
+        int biaya = biayaAdminBulanan();
+        saldo -= biaya;
+        return biaya;
+    }
+
+    public abstract int biayaAdminBulanan();
+
+    public abstract String keterangan();
+
+    protected static String formatRupiah(int angka) {
+        return String.format("Rp%,d", angka).replace(',', '.');
     }
 }
